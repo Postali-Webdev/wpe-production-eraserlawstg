@@ -1,0 +1,286 @@
+/**
+ * Web Font Styles, H Styles, Body Text Styles
+ *
+ * @package Postali Child
+ * @author Postali LLC
+**/
+
+/* Fonts */
+@font-face {
+    font-family: 'Crimson Text';
+    src: url('/wp-content/themes/postali-child/assets/fonts/crimsontext-bold-webfont.woff2') format('woff2'),
+         url('/wp-content/themes/postali-child/assets/fonts/crimsontext-bold-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('/wp-content/themes/postali-child/assets/fonts/outfit-variablefont_wght-webfont.woff2') format('woff2'),
+         url('/wp-content/themes/postali-child/assets/fonts/outfit-variablefont_wght-webfont.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Source Sans Pro';
+    src: url('/wp-content/themes/postali-child/assets/fonts/sourcesanspro-regular-webfont.woff2') format('woff2'),
+         url('/wp-content/themes/postali-child/assets/fonts/sourcesanspro-regular-webfont.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Source Sans Pro';
+    src: url('/wp-content/themes/postali-child/assets/fonts/sourcesanspro-semibold-webfont.woff2') format('woff2'),
+         url('/wp-content/themes/postali-child/assets/fonts/sourcesanspro-semibold-webfont.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Source Sans Pro';
+    src: url('/wp-content/themes/postali-child/assets/fonts/sourcesanspro-bold-webfont.woff2') format('woff2'),
+         url('/wp-content/themes/postali-child/assets/fonts/sourcesanspro-bold-webfont.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+}
+
+h1, h2, h3, h4 {
+    font-family: $crimson;
+    font-weight: $bold;
+    margin-top: 0;
+    margin-bottom: 14px;
+    text-transform: capitalize !important;
+}
+h1 {
+    font-size: 60px;
+    line-height: 60px;
+    color: $white;
+    @media screen and (max-width: $screen-xs) {
+        font-size: 39px;
+        line-height: 41px;
+    }
+    &.small-header {
+        font-family: $source;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 1.8px;
+        line-height: normal;
+        text-transform: uppercase !important;
+    }
+    &.sub-title {
+        font-family: $crimson;
+        font-weight: $bold;
+        font-size: 60px;
+        line-height: 60px;
+        color: $white;
+        @media screen and (max-width: $screen-xs) {
+            font-size: 39px;
+            line-height: 41px;
+        }
+    }
+}
+h2 {
+    font-size: 40px;
+    color: $charcoal;
+    margin-bottom: 20px;
+    @media screen and (max-width: $screen-xs) {
+        font-size: 33px;
+    }
+}
+h3 {
+    display: block;
+    width: fit-content;
+    font-size: 28px;
+    color: $charcoal;
+    border-bottom: solid 3px $orange;
+    margin-bottom: 20px;
+    padding-bottom: 3px;
+}
+h4 {
+    color: $charcoal;
+    font-size: 20px;
+}
+p, a, ul, ol {
+    font-family: $source;
+    font-size: 16px;
+    color: $charcoal;
+    line-height: 32px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+p {
+    &.large-paragraph {
+        font-size: 20px;
+    }
+    &.sub-title {
+        font-family: $crimson;
+        font-weight: $bold;
+        font-size: 60px;
+        line-height: 60px;
+        color: $white;
+        @media screen and (max-width: $screen-xs) {
+            font-size: 39px;
+            line-height: 41px;
+        }
+    }
+    &.small-header {
+        font-family: $source;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 1.8px;
+        line-height: normal;
+        text-transform: uppercase !important;
+    }
+}
+ul li, ol li {
+    list-style-position: inside;
+}
+ul li {
+    list-style-image: url('/wp-content/uploads/2022/07/icon-tick-right.svg');
+    padding-left: 5px;
+}
+ul, ol {
+    padding-left: 0;
+}
+
+@keyframes color-transition {
+    0% {
+        border-color: #e33f3f;
+    }
+    16% {
+        border-color: #d83fe3;
+    }
+    32% {
+        border-color: #3f4de3;
+    }
+    48% {
+        border-color: #3fe3db;
+    }
+    64% {
+        border-color: #3fe34d;
+    }
+    80% {
+        border-color: #e3d83f;
+    }
+    100% {
+        border-color: $orange;
+    }
+}
+
+a {
+    text-decoration:none;
+    transition: $trans;
+    display: inline-block;
+    color: $orange;
+    margin: 0;
+    &.hide-hover {
+        &:after {
+            display: none !important;
+        }
+    }
+    &:hover, &:focus, &:active {
+        color:$charcoal;
+        text-decoration:none;
+        &:after {
+            width: 100%;
+            animation: color-transition 1.25s ease 1;
+        }
+    }
+    &:after {
+        content: "";
+        display: block;
+        width: 0%;
+        height: 1px;
+        border-bottom: solid 1px $orange;
+        transition: 1.25s ease;
+        align-self: flex-start;
+    }
+}
+
+.btn {
+    font-weight: $bold;
+    font-family: $source;
+    letter-spacing: 1.6px;
+    display:inline-block;
+    padding:15px 40px;
+    border-radius: 7px;
+    text-decoration:none;
+    transition:$trans;
+    font-size: 15px;
+    text-transform: uppercase;
+    min-width: 150px;
+    &:after {
+        display: none;
+    }
+    &.orange {
+        background: $orange;
+        color: $white;
+        &:hover {
+            background: $white;
+            color: $orange;
+        }
+        &.bordered {
+            border: solid 1px $orange;
+        }
+    }
+    &.white {
+        background: $white;
+        color: $orange;
+        &:hover {
+            background: $orange;
+            color: $white;
+        }
+    }
+}
+
+.monogram {
+    height: 50px; 
+    width: auto;
+}
+
+.cta-text {
+    font-weight: $bold;
+    font-size: 20px;
+}
+.intro-copy p, .intro-copy {
+    font-size: 23px;
+    @media screen and (max-width: $screen-xs) {
+        font-size: 18px;
+    }
+}
+
+.link-text {
+    color: $orange;
+    text-transform: uppercase;
+    font-weight: $bold;
+    letter-spacing: 1.6px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 20px 0 0;
+    width: fit-content;
+    &:before {
+        content: "";
+        display: inline-block;
+        position: absolute;
+        right: 0;
+        margin-left: 10px;
+        width: 10px;
+        height: 10px;
+        background: url('/wp-content/uploads/2022/07/icon-tick-right.svg') no-repeat;
+        background-size: contain;
+    }
+}
+
+.orange-text {
+    color: $orange;
+    font-family: $source;
+}
+
+.small-title {
+    font-weight: $bold;
+}

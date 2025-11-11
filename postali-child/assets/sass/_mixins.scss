@@ -1,0 +1,408 @@
+/**
+ * Theme footer
+ *
+ * @package Postali Child
+ * @author Postali LLC
+**/
+
+@mixin drop-down-select {
+    position: relative;
+    width: 100%;
+    height: 42px;
+    margin: 0 auto;
+    @media screen and (max-width:$screen-sm) {
+        margin-bottom: 20px;
+    }
+    #select-box {
+        #options-view-button {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 3;
+            &:checked ~ #options {
+                border: 1px solid #e2eded;
+                border-color: #eaf1f1 #e4eded #dbe7e7 #e4eded;
+            }
+            &:checked ~ #options a {
+                display: block;
+                padding: 12px 14px;    
+            }
+            &:checked ~ #options #option-bg { display: block; }
+        }
+        #select-button {
+            position: relative;
+            height: 16px;
+            padding: 12px 14px;
+            background-color: $blk;
+            cursor: pointer;
+            height:100%;
+            &.brd { 
+                border-bottom: 2px solid $grey; 
+            }
+            #selected-value {
+                font-size: 22px;
+                line-height: 100%;
+                text-align: center;
+                font-family: $source;
+                margin-top: -5px;
+            }
+            #chevrons {
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: 12px;
+                padding: 9px 14px;
+            }
+        }
+        #options {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            left: 0;
+            width: 100%;
+            margin: 0 auto;
+            background-color: #fff;
+            z-index: 2;
+            .options {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                a {
+                    display: none;
+                    padding: 0;
+                    color:$grey;
+                }
+            }
+        }
+    }
+
+    .option, .label {
+        color: $grey;
+        font-size: 16px;
+    }
+    
+    .option {
+        position: relative;
+        line-height: 1;
+        transition: 0.3s ease all;
+        z-index: 2;
+        text-align: center;
+        &:hover ~ #option-bg { background-color: $grey; }
+        &:hover a { color: $white; }
+    }
+
+    a {
+        display: none;
+        padding: 0;
+        color:$grey;
+        font-family: $source;
+
+    }
+
+    @keyframes moveup {
+        0%{ bottom: -25px; opacity: 0;}
+        100%{ bottom: 0; opacity: 1;}
+    }
+
+    @keyframes movedown {
+        0%{ top: -25px; opacity: 0;}
+        100%{ top: 0; opacity: 1;}
+    }
+
+    #option-bg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 40px;
+        transition: 0.3s ease all;
+        z-index: 1;
+        display: none;
+    }
+
+    .option:nth-child(2):hover ~ #option-bg { top: 40px; }
+    .option:nth-child(3):hover ~ #option-bg { top: 80px; }
+    .option:nth-child(4):hover ~ #option-bg { top: 120px; }
+    .option:nth-child(5):hover ~ #option-bg { top: 160px; }
+    .option:nth-child(6):hover ~ #option-bg { top: 200px; }
+    .option:nth-child(7):hover ~ #option-bg { top: 240px; }
+    .option:nth-child(8):hover ~ #option-bg { top: 280px; }
+    .option:nth-child(9):hover ~ #option-bg { top: 320px; }
+    .option:nth-child(10):hover ~ #option-bg { top: 360px; }
+    .option:nth-child(11):hover ~ #option-bg { top: 400px; }
+    .option:nth-child(12):hover ~ #option-bg { top: 440px; }
+    .option:nth-child(13):hover ~ #option-bg { top: 480px; }
+    .option:nth-child(14):hover ~ #option-bg { top: 520px; }
+    .option:nth-child(15):hover ~ #option-bg { top: 560px; }
+    .option:nth-child(16):hover ~ #option-bg { top: 600px; }
+    .option:nth-child(17):hover ~ #option-bg { top: 640px; }
+    .option:nth-child(18):hover ~ #option-bg { top: 680px; }
+    .option:nth-child(19):hover ~ #option-bg { top: 720px; }
+}
+
+@mixin related-posts() {
+    margin: 0 auto;
+    h2 {
+        margin: 0 0 25px 0;
+    }
+    .card-holder {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-column-gap: 50px;
+    }
+}
+
+@mixin attorney-excerpt() {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    &_img {
+        width: 232px;
+        height: 232px;
+        border: solid 10px $dark-blue;
+        border-radius: 50%;
+        margin: 0 0 50px 0;
+    }
+    &_name {
+        text-transform: capitalize;
+        font-size: 30px;
+        font-weight: $semi-bold;
+        text-align: center;
+        margin: 0 0 10px;
+    }
+    &_practice-areas {
+        text-align: center;
+        font-weight: $bold;
+        margin: 0 0 25px;
+    }
+    &_excerpt {
+        text-align: center;
+    }
+    &_link {
+        margin-top: 25px;
+    }
+    
+}
+
+@mixin practice-areas() {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-column-gap: 1em;
+    &.grid-multi-row {
+        grid-row-gap: 1em;
+    }
+    @media screen and (max-width: $screen-md) {
+        grid-template-columns: repeat(1, 1fr);
+        grid-row-gap: 1em;
+    }
+    .practice-area {
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        height: 375px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        &.all-pa-link {
+            @media screen and (max-width: $screen-md) {
+                display: none;
+            }
+        }
+        &_wrapper{
+            margin: 0 auto;
+            text-align: center;
+            max-width: 65%;
+            @media screen and (max-width: $screen-xxs) {
+                max-width: 85%;
+            }
+            & > * {
+                position: relative;
+                z-index: 1;
+            }
+            &:after {
+                content: "";
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 0;
+                left:0;
+                background: $dark-blue 0% 0% no-repeat padding-box;
+                opacity: 0.8;
+            }
+            p {
+                color: $white;
+            }
+            .title {
+                font-size: 30px;
+                font-family: $crimson;
+                font-weight: $bold;
+            }
+            .description {
+                margin: 0 0 35px;
+            }
+        }
+    }
+}
+
+@mixin quote-block {
+    .quote-block {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        .quote-icon {
+            margin-bottom: 45px;
+        }
+        p {
+            text-align: center;
+            &.large-paragraph {
+                margin-bottom: 50px;
+            }
+            &.author {
+                font-weight: $bold;
+            }
+            .star-rating {
+                color: $orange;
+                padding-left: 10px;
+                border-left: solid 1px $charcoal;
+                margin-left: 10px;
+            }
+        }
+    }
+}
+
+@mixin award-slider() {
+    .awards-container{
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .award-wrap{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 200px;
+            height: 125px;
+            margin: 0 20px;
+            .award {
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                width: 200px;
+                height: 125px;
+            }
+        }
+ 
+    }
+}
+
+@mixin accordions() {
+    margin-bottom: 10px;
+    &_title {
+        background-color: unset;
+        border-radius: 0;
+        border-bottom: solid 1px $charcoal;
+        padding: 20px 0 10px 0;
+        justify-content: space-between;
+        .icon:after {
+            content: '';
+            filter: invert(25%) sepia(0%) saturate(1%) hue-rotate(87deg) brightness(50%) contrast(91%);
+            background: url('/wp-content/uploads/2022/07/icon-tick-down.svg') no-repeat;
+            background-size: contain;
+            width: 15px;
+            height: 10px;
+        }
+        &.active {
+            .icon:after {
+                content: '+';
+                color: $orange;
+                filter: unset;
+                background: none;
+            }
+        }
+        h3 {
+            color: $charcoal;
+            font-family: $crimson;
+            font-weight: $bold;
+            font-size: 23px;
+            border-bottom: none;
+            margin-right: 10px;
+        }
+    }
+    &_content {
+        padding-left: 0;
+        padding-top: 35px;
+        p, ul li, ol li {
+            color: $charcoal;
+        }
+    }
+}
+
+@mixin breadcrumbs() {
+    background: $light-grey;
+    height: 72px;
+    .container {
+        height: inherit;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        @media screen and (max-width: $screen-xxxs) { 
+            padding: 0 15px !important;
+        }
+        #breadcrumbs {
+            height: fit-content;
+            margin: 0;
+            padding: 0;
+            @media screen and (max-width: $screen-xs) { 
+                font-size: 14px;
+            }
+            @media screen and (max-width: $screen-xxs) { 
+                font-size: 12px;
+            }
+            & > span > span > a {
+                margin: 0 10px 0 0 !important;
+            }
+            span {
+                display: inline;
+                height: inherit;
+                span {
+                    height: inherit;
+                    color: $orange;
+                    a {
+                        color: $orange;
+                        font-weight: $bold;
+                        margin: 0 10px;
+                        @media screen and (max-width: $screen-xs) { 
+                            font-size: 14px;
+                        }
+                        @media screen and (max-width: $screen-xxs) { 
+                            font-size: 12px;
+                        }
+                        &first-of-type {
+                            margin: 0 10px 0 0;
+                        }
+                    }
+                    .breadcrumb_last {
+                        margin-left: 10px;
+                        color: $dark-blue;
+                        font-weight: $bold;
+                    }
+                    & > span:last-of-type {
+                        color: $dark-blue;
+                    }
+                }
+            }
+        }
+    }
+}

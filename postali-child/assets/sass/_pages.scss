@@ -1,0 +1,482 @@
+/**
+ * Page Template Styles
+ *
+ * @package Postali Child
+ * @author Postali LLC
+*/
+
+// Practice Areas Template
+.page-template-page-practice-areas {
+    #panel-1 {
+        .practice-area-container {
+            @include practice-areas();
+            margin: 0 0 100px;
+            grid-column-gap: 6em;
+            @media screen and (max-width: $screen-xs) {
+                margin: 0 0 50px;
+            }
+            & > div {
+                @media screen and (max-width: $screen-xs) {
+                    margin-bottom: 30px;
+                }
+                &:last-of-type {
+                    @media screen and (max-width: $screen-xs) {
+                        margin-bottom: 0;
+                    }
+                }
+            }
+            .practice-area {
+                height: 275px;
+                margin-bottom: 50px;
+                @media screen and (max-width: $screen-xs) {
+                    margin-bottom: 30px;
+                }
+                h2.title {
+                    color: $white;
+                    @media screen and (max-width: $screen-xs) {
+                        opacity: 0;
+                        pointer-events: none;
+                    }
+                }
+            }
+            .practice-area_details {
+                .mobile-title {
+                    display: none;
+                    text-decoration: none;
+                    @media screen and (max-width: $screen-xs) {
+                        display: inline;
+                    }
+                }
+            }
+        }
+    }
+    #panel-2 {
+        .column-66 {
+            margin: 0 auto;
+            @include award-slider();
+         }
+    }
+}
+
+// Practice Area Parent Template
+.page-template-page-pa-parent {
+    #panel-2 {
+        .column-66 {
+            margin: 0 auto;
+            @include award-slider();
+         }
+    }
+    #panel-3 {
+        .container {
+            .flexible-content-block {
+                border-bottom: solid 1px $grey;
+                padding-bottom: 80px;
+                margin-bottom: 100px;
+                @media screen and (max-width: $screen-xs) {
+                    padding-bottom: 40px;
+                    margin-bottom: 50px;
+                }
+            }
+            div:last-of-type {
+                border-bottom: 0;
+                padding-bottom: 0;
+                margin-bottom: 0;
+            }
+        }
+    }
+    #panel-4 {
+        position: relative;
+        background-repeat: no-repeat;
+        background-size: cover;
+        @media screen and (max-width: $screen-sm) {
+            background-image: none !important;
+        }
+        &:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: $white;
+            opacity: 0.8;
+            @media screen and (max-width: $screen-sm) {
+                background: $light-grey;
+            }
+        }
+        & > * {
+            position: relative;
+            z-index: 1;
+        }
+        .column-full {
+            div {
+                & > h2, & > .large-paragraph {
+                    text-align: center
+                }
+            }
+        }
+        .accordions {
+            @include accordions();
+        }
+    }
+    #panel-5 {
+        &.grey-bg {
+            background: $light-grey;
+        }
+        @include quote_block();
+        .columns {
+            justify-content: center;
+        }
+    }
+}
+
+// Practice Area Interior Template
+.page-template-page-pa-interior {
+    .breadcrumb-container .container #breadcrumbs {
+        span {
+            span {
+                & > span:last-of-type {
+                    color: $orange !important;
+                    & > span {
+                        &:last-of-type { 
+                            color: $dark-blue !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    #panel-2 {
+        .column-66 {
+            margin: 0 auto;
+            @include award-slider();
+         }
+    }
+	#panel-3 {
+        @include quote_block();
+        .columns {
+            justify-content: center;
+        }
+    }					
+}
+
+// Single Attorneys Template
+.single-attorneys {
+    .breadcrumb-container {
+        @include breadcrumbs();
+    }
+    .secondary-hero {
+        margin-top: 80px;
+        img {
+            max-width: 350px;
+            width: auto;
+            height: auto;
+            border: solid 10px #393F4B;
+            border-radius: 50%;
+            margin: 0 0 50px 0;
+            @media screen and (max-width: $screen-lg) {
+                max-width: 100%;
+            }
+            @media screen and (min-width: 667px) and (max-width: $screen-sm) {
+                max-width: 350px;
+            }
+            @media screen and (max-width: $screen-xs) {
+                margin: 0 auto 50px auto;
+                max-width: 280px;
+                height: auto;
+            }
+            @media screen and (max-width: $screen-xxxs) {
+                max-width: 235px;
+            }
+        }
+        .column-66 {
+            border-bottom: solid 1px $dark-blue;
+            h1, p {
+                color: $charcoal;
+            }
+            .intro-copy {
+                margin-bottom: 100px;
+                @media screen and (max-width: $screen-xs) {
+                    margin-bottom: 50px;
+                }
+            }
+            .cta-container {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                margin-bottom: 80px;
+                @media screen and (max-width: $screen-xs) {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    margin-bottom: 60px;
+                }
+                p {
+                    font-weight: $bold;
+                    margin: 0 30px 0 0;
+                    @media screen and (max-width: $screen-xs) {
+                        margin: 0 0 10px 0;
+                    }
+                }
+                a.btn {
+                    margin: 0;
+                }
+            }
+        }
+    }
+    #panel-1 {
+        .accordions {
+            @include accordions();
+        }
+    }
+    #panel-2 {
+        @include quote_block();
+        .columns {
+            justify-content: center;
+        }
+    }
+}
+
+// Blogs/Testimonials/Search Posts Template
+.blog, .page-template-page-testimonials, .search {
+    .posts-panel {
+        .column-full {
+            .post {
+                border-bottom: solid 1px $dark-blue;
+                padding-bottom: 50px;
+                margin-bottom: 70px;
+                @media screen and (max-width: $screen-xs) {
+                    padding-bottom: 30px;
+                    margin-bottom: 50px;
+                }
+                .column-66 {
+                    .author-date {
+                        font-weight: $bold;
+                        & > span:first-of-type {
+                            position: relative;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            padding-right: 10px;
+                            margin-right: 10px;
+                            &:after {
+                                content: "";
+                                position: absolute;
+                                border-right: solid 1.5px $charcoal;
+                                height: 50%;
+                                width: 1.5px;
+                                right: 0;
+                            }
+                        }
+                    }
+                    .excerpt {
+                        margin-bottom: 25px;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 3;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                }
+            }
+            .search {
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                input {
+                    border: 0;
+                    border-bottom: solid 1px $charcoal;
+                    padding: 8px;
+                    font-family: $source;
+                    width: 300px;
+                    margin-bottom: 20px;
+                    font-size: 16px;
+                }
+                button[type="submit"] {
+                    font-weight: $bold;
+                    font-family: $source;
+                    letter-spacing: 1.6px;
+                    display:inline-block;
+                    padding: 8px 40px;
+                    border-radius: 7px;
+                    text-decoration:none;
+                    transition:$trans;
+                    font-size: 15px;
+                    text-transform: uppercase;
+                    min-width: 150px;
+                    background: $orange;
+                    color: $white;
+                    border: solid 1px $orange;
+                    cursor: pointer;
+                    &:hover {
+                        background: $white;
+                        color: $orange;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Single Blog Post/Single Testimonial/Default/Sitemap
+.single-post, .single-testimonials, .page-template-default, .page-template-sitemap {
+    .secondary-hero {
+        .banner {
+            background-position: center top;
+            .container {
+                .columns {
+                    .column-50 {
+                        .small-header {
+                            margin-top: 100px;
+                            color: $white;
+                            @media screen and (max-width: $screen-sm) {
+                                margin-top: 50px;
+                            }
+                        }
+                        h1 {
+                            margin-top: 0;
+                            margin-bottom: 100px;
+                            @media screen and (max-width: $screen-sm) {
+                                margin-top: 50px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    #content-panel {
+        .container {
+            .columns {
+                .column-66 {
+                    .author-date {
+                        font-weight: $bold;
+                        & > span:first-of-type {
+                            position: relative;
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            padding-right: 10px;
+                            margin-right: 10px;
+                            &:after {
+                                content: "";
+                                position: absolute;
+                                border-right: solid 1.5px $charcoal;
+                                height: 50%;
+                                width: 1.5px;
+                                right: 0;
+                            }
+                        }
+                    }
+                }
+                .column-33 {
+                    .attorney {
+                        @include attorney-excerpt();
+                        align-items: flex-start;
+                        &_name, &_excerpt {
+                            text-align: left;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .star-rating {
+        color: $orange;
+        padding-left: 10px;
+        border-left: solid 1px #454545;
+        margin-left: 10px;
+    }
+}
+
+// Contact Template
+.page-template-page-contact {
+    #panel-1 {
+        background: $dark-blue;
+        p, ul li, a {
+            color: $white;
+        }
+        .address {
+            font-weight: $bold;
+        }
+        .directions-link {
+            font-weight: $bold;
+            text-decoration: underline;
+            &:after {
+                display: none;
+            }
+        }
+    }
+    #panel-2 {
+        padding: 0;
+        .iframe {
+            height: 269px;
+            overflow: hidden;
+            @media screen and (max-width: $screen-xs) {
+                height: 229px;
+            }
+            iframe {
+                position: relative;
+                width: 100%;
+                top: 0;
+                @media screen and (max-width: $screen-xs) {
+                    height: 230px;
+                }
+            }
+        }
+    }
+    #panel-3 {
+        @include quote_block();
+        .columns {
+            justify-content: center;
+        }
+    }
+}
+
+// 404 Template
+.error404 {
+    .secondary-hero {
+        .banner {
+            background-image: url('/wp-content/uploads/2022/07/bg-banner-home.jpg');
+            height: 600px;
+            background-position: center bottom;
+            .container {
+                .columns {
+                    justify-content: center;
+                    .column-50 {
+                        justify-content: center;
+                        h1, p {
+                            text-align: center;
+                        }
+                        h1 {
+                            @media screen and (max-width: $screen-xs) {
+                                margin-top: 125px;
+                            }
+                        }
+                        .sub-title {
+                            font-size: 50px;
+                            @media screen and (max-width: $screen-xs) {
+                                font-size: 39px;
+                            }
+                        }
+                        .btn {
+                            margin: 100px auto 0 auto;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Default Template
+.page-template-default, .page-template-sitemap {
+    .secondary-hero {
+        .banner {
+            background-image: url('/wp-content/uploads/2022/07/bg-banner-criminal-defense.jpg');
+        }
+    }
+    ul.children {
+        margin-bottom: 0;
+    }
+}

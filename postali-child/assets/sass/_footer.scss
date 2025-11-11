@@ -1,0 +1,158 @@
+/**
+ * Footer Styles
+ *
+ * @package Postali Child
+ * @author Postali LLC
+**/
+footer {
+    #pre-footer {
+        background:$light-grey;
+        
+        h2 {
+            margin-bottom: 5px;
+        }
+        h2, p {
+            color: $blk;
+        }
+        & > * {
+            position: relative;
+            z-index: 1;
+        }
+        .footer-cta-text {
+            font-weight: $bold;
+        }
+
+        .footer-form {
+
+            @media screen and (max-width:$screen-xs) {
+                margin-top: 50px;
+            }
+            .pre-footer-awards {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin:0 auto 30px;
+
+                .award-img {
+                    margin: 0 10px;
+
+                    img {
+                        max-height: 65px;
+                        max-width: 175px;
+                    }
+                }
+            }
+        }
+    }
+
+    #copyright {
+        padding: 40px 0 20px;
+        
+        #menu-footer-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            li {
+                list-style-image: none;
+                list-style-type: none;
+                padding: 0 5px;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                &:after {
+                    content: "";
+                    position: absolute;
+                    border-right: solid 1px $charcoal;
+                    height: 50%;
+                    width: 1px;
+                    right: 0;
+                }
+                &:last-of-type {
+                    &:after {
+                        display: none;
+                    }
+                }
+                
+                &:first-of-type {
+                    padding-left: 0;
+                }
+                a {
+                    margin: 0;
+                    font-size: 14px;
+                }
+            }
+        }
+        .columns {
+            div:first-of-type {
+                justify-content: center;
+                margin-bottom: 25px;
+            }
+            .column-25 {
+                min-width: 250px;
+                margin: 0 12.5px 25px 0;
+            }
+        }
+        .custom-logo-link {
+            max-width: 285px;
+            width: 100%;
+            height: auto;
+            display:flex;
+            margin-bottom: 20px;
+            &:after {
+                display: none;
+            }
+            .custom-logo {
+                max-height: 74px;
+                max-width: 340px;
+            }
+        }
+        .social-links {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            .social-link {
+                margin: 0 5px;
+            }
+        }
+        .address {
+            a {
+                color: $charcoal;
+                font-weight: $bold;
+            }
+        }
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            a {
+                margin: 0;
+                font-weight: $bold;
+            }
+            .orange-text {
+                font-weight: $bold;
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding-right: 5px;
+                margin-right: 5px;
+                &:after {
+                    content: "";
+                    position: absolute;
+                    border-right: solid 1.5px $charcoal;
+                    height: 100%;
+                    width: 1.5px;
+                    right: 0;
+                }
+            }
+        }
+        .copyright-year {
+            font-weight: $bold;
+            margin-bottom: 5px;
+        }
+    }
+}
